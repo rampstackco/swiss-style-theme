@@ -22,19 +22,39 @@
 
    VERIFIED BY GENERATION
 
-   Every mapping below was built with Tailwind 4.2.2 and checked in the output
-   rather than against the documentation. All 54 utilities this file claims
-   are emitted, each carrying the var() reference rather than a copied value,
-   which is the thing `@theme inline` is here to guarantee. Do not take a
-   namespace on trust: a theme entry in a namespace Tailwind does not process
-   fails silently, generating no rule and no warning.
+   Every mapping below was built with Tailwind 4.2.2 and read back out of the
+   generated CSS rather than checked against the documentation. Each utility
+   carries the var() reference rather than a copied value, which is the thing
+   `@theme inline` is here to guarantee.
 
-   TWO THINGS THIS FILE CANNOT MAP
+   Do not take a namespace on trust in either direction. A theme entry in a
+   namespace Tailwind does not process generates no rule and raises no error,
+   and the documentation is not a reliable guide to which those are. The
+   border widths below are the case in point.
 
-   Rule weights. Tailwind v4 has no --border-width-* namespace. Border widths
-   are static utilities, so a theme entry for them generates nothing at all,
-   with no error to tell you. Use the CSS-variable shorthand instead, and note
-   that the `length:` hint is not optional:
+   THE BORDER WIDTHS, AND WHY THEY ARE HERE TWICE
+
+   --border-width-* is absent from the v4 documentation's namespace table, so
+   it looks like a namespace that does not exist. It is processed anyway. On
+   4.2.2 the three entries below generate border-sw-hair, border-sw-mid and
+   border-sw-heavy, and the side and axis forms (border-t-sw-heavy,
+   border-x-sw-mid) come with them. A control build with only those three
+   lines removed makes every one of those rules disappear, which is what
+   proves the lines are producing them rather than something else.
+
+   Undocumented and working is not the same as supported, so this file ships
+   both routes. The namespace gives the ergonomic utilities. The CSS-variable
+   shorthand is the one with a compatibility promise behind it, and it
+   compiles to identical declarations:
+
+     border-t-sw-heavy                        via the namespace below
+     border-t-(length:--sw-rule-heavy)        via the documented shorthand
+
+   If a future v4 drops the undocumented namespace, the second form is the
+   migration and nothing in tokens.css has to change.
+
+   One trap in that shorthand, worth more attention than the namespace
+   question. The `length:` hint is not optional:
 
      border-t-(length:--sw-rule-heavy)        width, correct
      border-t-[length:var(--sw-rule-heavy)]   width, correct, older syntax
@@ -42,17 +62,17 @@
      border-t-(--sw-rule-heavy)               COLOUR, silently wrong
      border-t-[var(--sw-rule-heavy)]          COLOUR, silently wrong
 
-   Without the hint, Tailwind resolves border-t-* to border-top-color and
-   emits a perfectly valid rule that sets the wrong property. Both failing
-   forms above were generated and read back to confirm it. If your rules are
-   invisible, this is why: the width never changed and the colour was set to a
-   length, which computes to nothing.
+   Without the hint Tailwind resolves border-t-* to border-top-color and emits
+   a perfectly valid rule that sets the wrong property. Both failing forms
+   were generated and read back to confirm it. If a rule is invisible, this is
+   why: the width never changed, and a colour was set to a length.
 
-   The v3 preset next to this file does not have the limitation, because v3
-   exposes a real borderWidth theme key. That claim rests on the documented v3
-   theme keys rather than on a build; no Tailwind 3 was available to generate
-   against here, so treat it as unverified in the way the rest of this file is
-   not.
+   The v3 preset next to this file carries the same weights through its
+   borderWidth key. That rests on the documented v3 theme keys rather than on
+   a build; no Tailwind 3 was available to generate against here, so treat it
+   as unverified in the way the rest of this file is not.
+
+   THE ONE THING THIS FILE CANNOT MAP
 
    The column count. --sw-columns is a unitless number used inside a
    grid-template calculation, and no namespace takes that shape. Read it with
@@ -134,6 +154,15 @@
   /* Zero, and it is the position rather than an omission. rounded-sw exists
      so that moving off the register is one token edit. */
   --radius-sw: var(--sw-radius);
+
+  /* Weight is the rule's only variable, so these three are the whole of the
+     theme's structural hierarchy. The namespace they use is undocumented but
+     processed; see the note at the top of this file, and prefer
+     border-t-(length:--sw-rule-heavy) anywhere the promise matters more than
+     the ergonomics. */
+  --border-width-sw-hair: var(--sw-rule-hair);
+  --border-width-sw-mid: var(--sw-rule-mid);
+  --border-width-sw-heavy: var(--sw-rule-heavy);
 
   --ease-sw: var(--sw-ease);
 }

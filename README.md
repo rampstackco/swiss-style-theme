@@ -78,16 +78,18 @@ All three are load-bearing. Unlike the neobrutalism sibling, this theme has no o
 @import "./styles/tokens/theme.css";
 ```
 
-Every utility that file claims was built with Tailwind 4.2.2 and read back out of the generated CSS, rather than checked against the documentation. A theme entry in a namespace Tailwind does not process emits nothing and says nothing, so the list is only worth what the build says it is.
+All 54 utilities that file claims were built with Tailwind 4.2.2 and read back out of the generated CSS, rather than checked against the documentation. A theme entry in a namespace Tailwind does not process emits nothing and raises nothing, so the list is only worth what the build says it is.
 
-Two tokens have no namespace to map onto in v4 and are documented at the top of that file: the rule weights, because v4 has no `--border-width-*` namespace, and the column count, because it is a unitless number. Rule weights go through the CSS-variable shorthand, and the `length:` hint is load-bearing:
+The rule weights are worth a note, because the documentation is misleading about them. `--border-width-*` is absent from the v4 namespace table, which makes it look like a namespace that does not exist. It is processed anyway: the adapter's three entries generate `border-sw-hair`, `border-sw-mid`, `border-sw-heavy` and their side and axis forms, and a control build with those three lines removed loses every one of those rules. Undocumented and working is not the same as supported, so the adapter ships both routes and they compile to identical declarations:
 
 ```html
-<div class="border-t-(length:--sw-rule-heavy)">   <!-- width, correct -->
-<div class="border-t-(--sw-rule-heavy)">          <!-- colour, silently wrong -->
+<div class="border-t-sw-heavy">                  <!-- via the namespace -->
+<div class="border-t-(length:--sw-rule-heavy)">  <!-- via the documented shorthand -->
 ```
 
-Drop the hint and Tailwind resolves the utility to `border-top-color`, emitting a valid rule that sets the wrong property. Nothing errors; the rule simply never appears.
+The `length:` hint in the second form is load-bearing. Drop it and Tailwind resolves the utility to `border-top-color`, emitting a valid rule that sets the wrong property with nothing to tell you.
+
+One token has no namespace to map onto in either version: `--sw-columns`, because it is a unitless number used inside a grid calculation. Read it with `var()`.
 
 **Tailwind v3.** Load the tokens in your stylesheet, then register the preset. The v3 preset carries the rule weights properly, since v3 has a real `borderWidth` key.
 
