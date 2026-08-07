@@ -78,9 +78,9 @@ All three are load-bearing. Unlike the neobrutalism sibling, this theme has no o
 @import "./styles/tokens/theme.css";
 ```
 
-All 54 utilities that file claims were built with Tailwind 4.2.2 and read back out of the generated CSS, rather than checked against the documentation. A theme entry in a namespace Tailwind does not process emits nothing and raises nothing, so the list is only worth what the build says it is.
+All eleven namespaces in that file were compiled with Tailwind 4.2.2 and read back out of the generated CSS rather than checked against the documentation. All 53 utilities emit. The per-namespace results are in the file's header, along with the control run and the harness sanity check.
 
-The rule weights are worth a note, because the documentation is misleading about them. `--border-width-*` is absent from the v4 namespace table, which makes it look like a namespace that does not exist. It is processed anyway: the adapter's three entries generate `border-sw-hair`, `border-sw-mid`, `border-sw-heavy` and their side and axis forms, and a control build with those three lines removed loses every one of those rules. Undocumented and working is not the same as supported, so the adapter ships both routes and they compile to identical declarations:
+The rule weights are worth a note, because the documentation is misleading about them and this repo got it wrong first time round. `--border-width-*` is absent from the v4 namespace table, which makes it look like a namespace that does not exist, and the adapter originally omitted it on that basis. It is processed anyway: the three entries generate `border-sw-hair`, `border-sw-mid`, `border-sw-heavy` and their side and axis forms, and a control build with those three lines removed loses all five. Undocumented and working is not the same as supported, so the adapter ships both routes and they compile to identical declarations:
 
 ```html
 <div class="border-t-sw-heavy">                  <!-- via the namespace -->

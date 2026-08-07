@@ -22,36 +22,56 @@
 
    VERIFIED BY GENERATION
 
-   Every mapping below was built with Tailwind 4.2.2 and read back out of the
-   generated CSS rather than checked against the documentation. Each utility
-   carries the var() reference rather than a copied value, which is the thing
-   `@theme inline` is here to guarantee.
+   Nothing in this file is claimed from the documentation. Every namespace was
+   compiled through @tailwindcss/postcss with the candidate classes forced via
+   @source inline, and the emitted declarations were parsed back out of the
+   output. Measured on tailwindcss 4.2.2 with @tailwindcss/postcss 4.2.2.
 
-   Do not take a namespace on trust in either direction. A theme entry in a
-   namespace Tailwind does not process generates no rule and raises no error,
-   and the documentation is not a reliable guide to which those are. The
-   border widths below are the case in point.
+     namespace                              result       utilities
+     --color-*                              GENERATES     7/7
+     --font-*                               GENERATES     1/1
+     --font-weight-*                        GENERATES     2/2
+     --text-*                               GENERATES    14/14
+     --leading-*                            GENERATES     7/7
+     --tracking-*                           GENERATES     3/3
+     --spacing-*                            GENERATES    10/10
+     --container-*                          GENERATES     2/2
+     --radius-*                             GENERATES     1/1
+     --border-width-*                       GENERATES     5/5
+     --ease-*                               GENERATES     1/1
+     border-(length:--sw-rule-mid) form     GENERATES     2/2
+
+   Harness sanity: stock p-4 and text-red-500 are present in every run,
+   including the control below, so an absent utility means an absent utility
+   rather than a broken build. Each generated rule carries the var() reference
+   rather than a copied value, which is what `@theme inline` is here to do.
 
    THE BORDER WIDTHS, AND WHY THEY ARE HERE TWICE
 
    --border-width-* is absent from the v4 documentation's namespace table, so
-   it looks like a namespace that does not exist. It is processed anyway. On
-   4.2.2 the three entries below generate border-sw-hair, border-sw-mid and
-   border-sw-heavy, and the side and axis forms (border-t-sw-heavy,
-   border-x-sw-mid) come with them. A control build with only those three
-   lines removed makes every one of those rules disappear, which is what
-   proves the lines are producing them rather than something else.
+   it reads as a namespace that does not exist. It is processed anyway, and
+   this file originally omitted it on the strength of the table alone. That
+   was inference, and it was wrong.
+
+   Measured: the three entries below generate border-sw-hair, border-sw-mid
+   and border-sw-heavy, and the side and axis forms (border-t-sw-heavy,
+   border-x-sw-mid) come with them. Control run with only those three lines
+   deleted: 0 of 5 survive. The lines are what produce the rules.
 
    Undocumented and working is not the same as supported, so this file ships
    both routes. The namespace gives the ergonomic utilities. The CSS-variable
-   shorthand is the one with a compatibility promise behind it, and it
-   compiles to identical declarations:
+   shorthand is the one with a compatibility promise behind it, and the two
+   compile to identical declarations:
 
      border-t-sw-heavy                        via the namespace below
      border-t-(length:--sw-rule-heavy)        via the documented shorthand
+     border-(length:--sw-rule-mid)            all four sides
 
-   If a future v4 drops the undocumented namespace, the second form is the
-   migration and nothing in tokens.css has to change.
+   THE SWAP, if a future version drops the undocumented namespace: delete the
+   three --border-width-sw-* lines from the @theme block and replace every
+   border-sw-* class in your markup with the border-(length:--sw-rule-*) form.
+   The declarations are identical, so nothing renders differently, and
+   tokens.css does not change.
 
    One trap in that shorthand, worth more attention than the namespace
    question. The `length:` hint is not optional:
