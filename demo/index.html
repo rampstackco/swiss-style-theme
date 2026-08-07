@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pressmark | swiss-style-theme demo</title>
+    <meta
+      name="description"
+      content="A fictional research archive, built entirely from the swiss-style-theme tokens, grid and components. No build step, no framework, no dependencies."
+    />
+
+    <!-- The real token file, the real grid layer and the real component file.
+         This page holds no copy of any of them, and declares no colour of its
+         own. Change a value in tokens/tokens.css and this page changes. -->
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="../components/grid.css" />
+    <link rel="stylesheet" href="../components/components.css" />
+
+    <style>
+      /* Layout for this page only. Tokens throughout, and no colour literal. */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--sw-ground);
+        color: var(--sw-ink);
+        font-family: var(--sw-font);
+        font-size: var(--sw-text-body);
+        line-height: var(--sw-leading-body);
+      }
+
+      /* Available to a screen reader, absent from the page. The index uses it
+         to name each field, since the column heads that do that job visually
+         are hidden on a phone and hidden from assistive technology on
+         desktop. */
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .skip:focus {
+        left: var(--sw-space-2);
+        top: var(--sw-space-2);
+        z-index: 50;
+        padding: var(--sw-space-1) var(--sw-space-2);
+        background: var(--sw-ground);
+        border: var(--sw-rule-mid) solid var(--sw-ink);
+        font-weight: var(--sw-weight-bold);
+      }
+
+      /* Section rhythm, in whole baselines like everything else. */
+      section {
+        padding-top: var(--sw-space-8);
+        padding-bottom: var(--sw-space-8);
+      }
+
+      @media (min-width: 768px) {
+        section {
+          padding-top: var(--sw-space-12);
+          padding-bottom: var(--sw-space-12);
+        }
+      }
+
+      /* A band boundary is a rule, at the heaviest of the three weights. There
+         is nothing else available: no shadow to separate two planes and no
+         radius to round one off the other.
+
+         The rule takes its four pixels back out of the section padding, the
+         same way every rule in grid.css does, so a band boundary does not
+         shift everything below it off the baseline. */
+      .band {
+        border-top: var(--sw-rule-heavy) solid var(--sw-ink);
+        padding-top: calc(var(--sw-space-8) - var(--sw-rule-heavy));
+      }
+
+      @media (min-width: 768px) {
+        .band {
+          padding-top: calc(var(--sw-space-12) - var(--sw-rule-heavy));
+        }
+      }
+
+      .band-shade {
+        background: var(--sw-ground-shade);
+      }
+
+      /* The theme has no monospace family, so an unstyled <code> would fall
+         back to the browser's default mono and put a second voice on a page
+         that claims one. Inline code is the grotesque in bold, and it does not
+         break mid-token on a narrow screen. */
+      code {
+        font-family: var(--sw-font);
+        font-weight: var(--sw-weight-bold);
+        white-space: nowrap;
+      }
+
+      /* ---- Section heads ---- */
+      .section-head {
+        margin-bottom: var(--sw-space-4);
+      }
+
+      .section-head > * + * {
+        margin-top: var(--sw-space-2);
+      }
+
+      /* ---- Hero ---- */
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sw-space-2);
+        margin-top: var(--sw-space-4);
+      }
+
+      /* The figures column. Each figure is a rule, a label and a number, which
+         is the whole of what a Swiss data block is. */
+      .figures {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .figure {
+        border-top: var(--sw-rule-hair) solid var(--sw-rule);
+        padding-top: calc(var(--sw-space-1) - var(--sw-rule-hair));
+        padding-bottom: var(--sw-space-2);
+      }
+
+      .figure:first-child {
+        border-top-width: var(--sw-rule-mid);
+        border-top-color: var(--sw-ink);
+        padding-top: calc(var(--sw-space-1) - var(--sw-rule-mid));
+      }
+
+      .figure-value {
+        display: block;
+        margin-top: var(--sw-space-1);
+        font-size: var(--sw-text-h3);
+        line-height: var(--sw-leading-h3);
+        font-weight: var(--sw-weight-bold);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---- The index ---- */
+      .index-head {
+        display: none;
+      }
+
+      .index {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .record {
+        border-top: var(--sw-rule-hair) solid var(--sw-rule);
+        padding-top: calc(var(--sw-space-1) - var(--sw-rule-hair));
+        padding-bottom: var(--sw-space-2);
+        /* The grid gap is 24px, which is right between columns and too much
+           between the stacked fields of one record on a phone. */
+        row-gap: var(--sw-space-1);
+      }
+
+      .record-title {
+        font-weight: var(--sw-weight-bold);
+      }
+
+      .record-authors {
+        color: var(--sw-ink-muted);
+      }
+
+      .record-status {
+        display: flex;
+      }
+
+      @media (min-width: 768px) {
+        .index-head {
+          display: grid;
+          border-bottom: var(--sw-rule-mid) solid var(--sw-ink);
+          padding-bottom: calc(var(--sw-space-1) - var(--sw-rule-mid));
+        }
+
+        .record {
+          align-items: baseline;
+        }
+
+        /* The status column is the only one set right, so the badges form a
+           single edge down the page instead of ragging with the titles. */
+        .record-status {
+          justify-content: flex-end;
+        }
+
+        .index-head-status {
+          text-align: right;
+        }
+      }
+
+      /* ---- The reveal demonstration ---- */
+      .reveal-stage {
+        padding-top: var(--sw-space-2);
+        padding-bottom: var(--sw-space-2);
+      }
+
+      .reveal-block {
+        border-top: var(--sw-rule-mid) solid var(--sw-ink);
+        padding-top: calc(var(--sw-space-1) - var(--sw-rule-mid));
+      }
+
+      .reveal-caption {
+        margin-top: var(--sw-space-2);
+      }
+
+      /* ---- Method cards ---- */
+      .cards {
+        margin-top: var(--sw-space-4);
+      }
+
+      /* ---- Access ---- */
+      .access-form {
+        display: grid;
+        row-gap: var(--sw-space-1);
+        column-gap: var(--sw-space-2);
+        margin-top: var(--sw-space-4);
+      }
+
+      /* The hint is a row of its own rather than a third child of the field.
+         Inside the field it would count toward the field's height, and
+         align-items: end would then line the button up with the bottom of the
+         hint instead of the bottom of the input. */
+      @media (min-width: 560px) {
+        .access-form {
+          grid-template-columns: 1fr auto;
+          align-items: end;
+        }
+
+        .access-hint {
+          grid-column: 1 / -1;
+        }
+      }
+
+      /* ---- Footer ---- */
+      footer {
+        border-top: var(--sw-rule-heavy) solid var(--sw-ink);
+        padding-top: calc(var(--sw-space-6) - var(--sw-rule-heavy));
+        padding-bottom: var(--sw-space-6);
+      }
+
+      .foot-note {
+        color: var(--sw-ink-muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <nav class="sw-nav" aria-label="Main">
+      <div class="sw-nav-inner">
+        <a class="sw-nav-brand" href="#main">
+          <span class="sw-nav-mark" aria-hidden="true">P</span>
+          Pressmark
+        </a>
+
+        <ul class="sw-nav-links">
+          <li><a class="sw-nav-link" href="#main" aria-current="page">Overview</a></li>
+          <li><a class="sw-nav-link" href="#index">Index</a></li>
+          <li><a class="sw-nav-link" href="#grid">Grid</a></li>
+          <li><a class="sw-nav-link" href="#method">Method</a></li>
+        </ul>
+
+        <a class="sw-btn sw-btn-sm sw-btn-default sw-nav-cta" href="#access">Sign in</a>
+
+        <details class="sw-nav-disclosure">
+          <summary aria-label="Open menu">Menu</summary>
+          <ul class="sw-nav-panel">
+            <li><a class="sw-nav-link" href="#main" aria-current="page">Overview</a></li>
+            <li><a class="sw-nav-link" href="#index">Index</a></li>
+            <li><a class="sw-nav-link" href="#grid">Grid</a></li>
+            <li><a class="sw-nav-link" href="#method">Method</a></li>
+            <li><a class="sw-nav-link" href="#access">Sign in</a></li>
+          </ul>
+        </details>
+      </div>
+    </nav>
+
+    <main id="main">
+      <!-- ================= HERO ================= -->
+      <section aria-labelledby="hero-heading">
+        <div class="sw-page sw-grid">
+          <div class="sw-col-7">
+            <p class="sw-meta-caps sw-muted">Institutional deposit and citation</p>
+
+            <h1 class="sw-h1" id="hero-heading" style="margin-top: var(--sw-space-2)">
+              Every record keeps its place.
+            </h1>
+
+            <p class="sw-lead sw-measure sw-muted" style="margin-top: var(--sw-space-3)">
+              Pressmark assigns a permanent shelf location the first time an
+              item is deposited and holds it there through every
+              reorganisation, migration and change of custodian. A citation
+              written in 1994 resolves to the same record today.
+            </p>
+
+            <div class="hero-actions">
+              <a class="sw-btn sw-btn-primary" href="#index">Search the index</a>
+              <a class="sw-btn sw-btn-default" href="#method">Read the method</a>
+            </div>
+          </div>
+
+          <ul class="figures sw-col-4 sw-start-9">
+            <li class="figure">
+              <span class="sw-meta-caps sw-muted">Holdings</span>
+              <span class="figure-value">418,772</span>
+            </li>
+            <li class="figure">
+              <span class="sw-meta-caps sw-muted">Collections</span>
+              <span class="figure-value">96</span>
+            </li>
+            <li class="figure">
+              <span class="sw-meta-caps sw-muted">Earliest deposit</span>
+              <span class="figure-value">1904</span>
+            </li>
+            <li class="figure">
+              <span class="sw-meta-caps sw-muted">Resolution failures</span>
+              <span class="figure-value">0</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= THE INDEX ================= -->
+      <section id="index" class="band band-shade" aria-labelledby="index-heading">
+        <div class="sw-page">
+          <div class="section-head">
+            <h2 class="sw-h2" id="index-heading">The index</h2>
+            <p class="sw-body sw-measure sw-muted">
+              Six records from the reading list. The pressmark is assigned at
+              deposit and is the only identifier that appears in a citation.
+              Everything else on the row can change without the citation
+              breaking.
+            </p>
+          </div>
+
+          <!-- Visual column heads. A screen reader gets the same information
+               from the hidden labels inside each record, so this row is
+               hidden from assistive technology rather than read twice. -->
+          <div class="index-head sw-grid" aria-hidden="true">
+            <span class="sw-meta-caps sw-col-2">Pressmark</span>
+            <span class="sw-meta-caps sw-col-6">Title and deposit</span>
+            <span class="sw-meta-caps sw-col-2">Year</span>
+            <span class="sw-meta-caps sw-col-2 index-head-status">Access</span>
+          </div>
+
+          <ul class="index">
+            <li class="record sw-grid">
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Pressmark </span>PM-1904-0031
+              </span>
+              <span class="sw-body sw-col-6">
+                <span class="record-title">Notes on the Rhine gauge stations, 1898 to 1903</span><br />
+                <span class="record-authors sw-meta">Hafner, E. Hydrological office papers.</span>
+              </span>
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Deposited </span>1904
+              </span>
+              <span class="record-status sw-col-2">
+                <span class="sw-badge sw-badge-outline">
+                  <span class="vh">Access: </span>Open
+                </span>
+              </span>
+            </li>
+
+            <li class="record sw-grid">
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Pressmark </span>PM-1931-0447
+              </span>
+              <span class="sw-body sw-col-6">
+                <span class="record-title">Correspondence of the Basel typographic commission</span><br />
+                <span class="record-authors sw-meta">Weiss, M. and Roth, A. Two boxes, unbound.</span>
+              </span>
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Deposited </span>1931
+              </span>
+              <span class="record-status sw-col-2">
+                <span class="sw-badge sw-badge-solid">
+                  <span class="vh">Access: </span>Restricted
+                </span>
+              </span>
+            </li>
+
+            <li class="record sw-grid">
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Pressmark </span>PM-1958-2210
+              </span>
+              <span class="sw-body sw-col-6">
+                <span class="record-title">Timetable revisions, federal railways, summer service</span><br />
+                <span class="record-authors sw-meta">Transport office. Four folded sheets.</span>
+              </span>
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Deposited </span>1958
+              </span>
+              <span class="record-status sw-col-2">
+                <span class="sw-badge sw-badge-outline">
+                  <span class="vh">Access: </span>Open
+                </span>
+              </span>
+            </li>
+
+            <li class="record sw-grid">
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Pressmark </span>PM-1972-0089
+              </span>
+              <span class="sw-body sw-col-6">
+                <span class="record-title">Signage trials for the interchange concourse</span><br />
+                <span class="record-authors sw-meta">Interchange signage working group. Proofs and notes.</span>
+              </span>
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Deposited </span>1972
+              </span>
+              <span class="record-status sw-col-2">
+                <span class="sw-badge sw-badge-outline">
+                  <span class="vh">Access: </span>Open
+                </span>
+              </span>
+            </li>
+
+            <li class="record sw-grid">
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Pressmark </span>PM-1989-1155
+              </span>
+              <span class="sw-body sw-col-6">
+                <span class="record-title">Photographic survey of the exhibition halls</span><br />
+                <span class="record-authors sw-meta">Brunner, K. Contact sheets, 212 frames.</span>
+              </span>
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Deposited </span>1989
+              </span>
+              <span class="record-status sw-col-2">
+                <span class="sw-badge sw-badge-quiet">
+                  <span class="vh">Access: </span>Withdrawn
+                </span>
+              </span>
+            </li>
+
+            <li class="record sw-grid">
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Pressmark </span>PM-2004-0512
+              </span>
+              <span class="sw-body sw-col-6">
+                <span class="record-title">Digitisation logs, first pass</span><br />
+                <span class="record-authors sw-meta">Archive staff. Machine written, 1,140 pages.</span>
+              </span>
+              <span class="sw-meta sw-tabular sw-col-2">
+                <span class="vh">Deposited </span>2004
+              </span>
+              <span class="record-status sw-col-2">
+                <span class="sw-badge sw-badge-outline">
+                  <span class="vh">Access: </span>Open
+                </span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= THE GRID, SHOWN ================= -->
+      <section id="grid" class="band" aria-labelledby="grid-heading">
+        <div class="sw-page">
+          <div class="section-head">
+            <h2 class="sw-h2" id="grid-heading">The grid, shown</h2>
+            <p class="sw-body sw-measure sw-muted">
+              Everything above this heading is set on twelve columns and an
+              eight pixel baseline. Below it, both are drawn. The two classes
+              that draw them ship in
+              <code>grid.css</code> and are the only part of that file you
+              would delete before production.
+            </p>
+          </div>
+
+          <div class="sw-grid sw-reveal-columns sw-reveal-baseline reveal-stage">
+            <div class="sw-col-5 reveal-block">
+              <h3 class="sw-h3">Columns one to five</h3>
+              <p class="sw-body sw-muted" style="margin-top: var(--sw-space-1)">
+                The tint behind this block is one band per column. Where the
+                text edge and the band edge disagree, something has been
+                nudged, and the overlay is how you find it before a reader
+                does.
+              </p>
+            </div>
+
+            <div class="sw-col-4 sw-start-8 reveal-block">
+              <h3 class="sw-h3">Eight to eleven</h3>
+              <p class="sw-body sw-muted" style="margin-top: var(--sw-space-1)">
+                Starting a block away from column one is how asymmetry gets
+                built here. The two tinted columns standing empty between the
+                blocks are six and seven, and they are empty on purpose.
+              </p>
+            </div>
+          </div>
+
+          <p class="sw-meta sw-muted sw-measure reveal-caption">
+            The horizontal lines are the baseline, at eight pixels. Every line
+            of type in this theme sits on one of them because leading is set
+            as a whole number of baselines rather than as a ratio of the font
+            size.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= METHOD ================= -->
+      <section id="method" class="band band-shade" aria-labelledby="method-heading">
+        <div class="sw-page">
+          <div class="section-head">
+            <h2 class="sw-h2" id="method-heading">Three rules the index keeps</h2>
+            <p class="sw-body sw-measure sw-muted">
+              An archive that renumbers its holdings breaks every citation
+              written against the old numbers. These are the commitments that
+              stop that happening, and they are the reason the software is
+              worth running at all.
+            </p>
+          </div>
+
+          <div class="sw-grid cards">
+            <div class="sw-card sw-col-4">
+              <div class="sw-card-header">
+                <h3 class="sw-card-title">Addresses are permanent</h3>
+              </div>
+              <p class="sw-card-body">
+                A pressmark is assigned once and never reassigned. An item that
+                moves shelf, building or custodian keeps the address it was
+                deposited under, and the new location is recorded against it
+                rather than replacing it.
+              </p>
+            </div>
+
+            <div class="sw-card sw-col-4">
+              <div class="sw-card-header">
+                <h3 class="sw-card-title">Provenance travels</h3>
+              </div>
+              <p class="sw-card-body">
+                Every change of custody is appended to the record and none is
+                overwritten. Where a chain has a gap, the gap is shown as a gap
+                rather than closed with an inference nobody can check later.
+              </p>
+            </div>
+
+            <!-- The page's one accent rule. The featured card is where the
+                 register spends the colour it has been rationing. -->
+            <div class="sw-card sw-card-featured sw-col-4">
+              <div class="sw-card-header">
+                <h3 class="sw-card-title">One index, no copies</h3>
+              </div>
+              <p class="sw-card-body">
+                There is a single authoritative index and everything else reads
+                from it. Departments that keep their own spreadsheets end up
+                with two answers to the same question, and the archive has no
+                way to say which one is the record.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ACCESS ================= -->
+      <section id="access" class="band" aria-labelledby="access-heading">
+        <div class="sw-page sw-grid">
+          <div class="sw-col-7">
+            <h2 class="sw-h2" id="access-heading">Request a deposit account</h2>
+            <p class="sw-body sw-measure sw-muted" style="margin-top: var(--sw-space-2)">
+              Deposit accounts are issued to institutions rather than to
+              individuals. Give the address of the office that will hold
+              custody and the registrar will write back with the collection
+              codes already reserved.
+            </p>
+
+            <form class="access-form" onsubmit="return false">
+              <div class="sw-field">
+                <label class="sw-label" for="email">Institutional address</label>
+                <input
+                  class="sw-input"
+                  id="email"
+                  type="email"
+                  name="email"
+                  placeholder="registrar@institution.example"
+                  autocomplete="email"
+                  aria-describedby="email-hint"
+                />
+              </div>
+              <!-- The page's one accent button, and the last of the four
+                   places the colour appears. -->
+              <button class="sw-btn sw-btn-accent" type="submit">Request</button>
+              <span class="sw-hint access-hint" id="email-hint">
+                A named office, not a personal mailbox.
+              </span>
+            </form>
+
+            <p class="sw-meta sw-muted" style="margin-top: var(--sw-space-3)">
+              Pressmark is a fictional product. This page exists to show a
+              theme.
+            </p>
+          </div>
+
+          <div class="sw-col-4 sw-start-9">
+            <div class="sw-card sw-card-shade">
+              <h3 class="sw-meta-caps">What the registrar needs</h3>
+              <ul class="sw-body sw-flow-tight" style="margin: var(--sw-space-2) 0 0; padding-left: var(--sw-space-3)">
+                <li>The custodian of record and their office.</li>
+                <li>An estimate of holdings to the nearest thousand.</li>
+                <li>Whether any material is already under an external scheme.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="sw-page sw-grid">
+        <a class="sw-nav-brand sw-col-3" href="#main">
+          <span class="sw-nav-mark" aria-hidden="true">P</span>
+          Pressmark
+        </a>
+
+        <p class="sw-meta foot-note sw-col-7 sw-start-6">
+          Built with
+          <a class="sw-link" href="https://github.com/rampstackco/swiss-style-theme">swiss-style-theme</a>.
+          No build step, no framework, no dependencies. Every value on this
+          page comes from
+          <a class="sw-link" href="../tokens/tokens.css">tokens.css</a>, and
+          every column comes from
+          <a class="sw-link" href="../components/grid.css">grid.css</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

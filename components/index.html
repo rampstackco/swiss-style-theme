@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Components | swiss-style-theme</title>
+    <meta
+      name="description"
+      content="The type scale and the five core components of swiss-style-theme, rendered live with the markup to copy."
+    />
+
+    <!-- The real token file, the real grid layer and the real component file,
+         in that order. This page holds no copy of any of them. -->
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="./grid.css" />
+    <link rel="stylesheet" href="./components.css" />
+
+    <style>
+      /* Page chrome for this gallery only. Tokens throughout, no literals. */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--sw-ground);
+        color: var(--sw-ink);
+        font-family: var(--sw-font);
+        font-size: var(--sw-text-body);
+        line-height: var(--sw-leading-body);
+      }
+
+      .wrap {
+        padding-top: var(--sw-space-8);
+        padding-bottom: var(--sw-space-16);
+      }
+
+      section {
+        margin-top: var(--sw-space-12);
+      }
+
+      /* Every rule here takes its own weight back out of the padding under
+         it, so the first line below a rule lands on the baseline instead of
+         on the baseline plus a border. */
+      .section-head {
+        border-top: var(--sw-rule-heavy) solid var(--sw-ink);
+        padding-top: calc(var(--sw-space-2) - var(--sw-rule-heavy));
+        margin-bottom: var(--sw-space-4);
+      }
+
+      .note {
+        margin-top: var(--sw-space-2);
+        color: var(--sw-ink-muted);
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sw-space-2);
+        margin-bottom: var(--sw-space-3);
+      }
+
+      .stack {
+        display: grid;
+        gap: var(--sw-space-3);
+        max-width: 420px;
+        margin-bottom: var(--sw-space-3);
+      }
+
+      /* The scale table. Each row shows the role rendered at size beside the
+         arithmetic that produced it. */
+      .scale-row {
+        border-top: var(--sw-rule-hair) solid var(--sw-rule);
+        padding-top: calc(var(--sw-space-1) - var(--sw-rule-hair));
+        padding-bottom: var(--sw-space-2);
+        align-items: baseline;
+      }
+
+      .scale-spec {
+        color: var(--sw-ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      pre {
+        overflow-x: auto;
+        margin: var(--sw-space-2) 0 0;
+        padding: var(--sw-space-2);
+        background: var(--sw-ground-shade);
+        border-left: var(--sw-rule-mid) solid var(--sw-ink);
+      }
+
+      /* The theme has no monospace family, so an unstyled <code> would fall
+         back to the browser's default mono and put a second voice on a page
+         that claims one. Both kinds of code are set in the grotesque; only the
+         block form takes the smaller step and preserves its whitespace. */
+      code {
+        font-family: var(--sw-font);
+        font-weight: var(--sw-weight-bold);
+        white-space: nowrap;
+      }
+
+      pre code {
+        font-size: var(--sw-text-meta);
+        line-height: var(--sw-leading-meta);
+        font-weight: var(--sw-weight-regular);
+        white-space: pre;
+      }
+
+      .gallery-foot {
+        margin-top: var(--sw-space-16);
+        border-top: var(--sw-rule-heavy) solid var(--sw-ink);
+        padding-top: calc(var(--sw-space-2) - var(--sw-rule-heavy));
+        color: var(--sw-ink-muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="sw-page wrap">
+      <h1 class="sw-h1">Components</h1>
+      <p class="sw-lead sw-measure sw-muted" style="margin-top: var(--sw-space-2)">
+        The scale and five components, rendered by the real stylesheets. Copy
+        the markup, copy <code>tokens/tokens.css</code>,
+        <code>components/grid.css</code> and
+        <code>components/components.css</code>, and you have the register.
+        Every value resolves back to a token, so retheming is one file. See
+        <a class="sw-link" href="../README.md">the README</a> for the position
+        map and <a class="sw-link" href="../CUSTOMIZE.md">CUSTOMIZE.md</a> for
+        moving it.
+      </p>
+
+      <!-- ================= THE SCALE ================= -->
+      <section aria-labelledby="scale-heading">
+        <div class="section-head">
+          <h2 class="sw-h2" id="scale-heading">The scale</h2>
+          <p class="note sw-body sw-measure">
+            Seven steps from one ratio, and seven classes that bind each size
+            to the leading it was measured against. The pairing is the point:
+            a size taken without its leading puts the column off the baseline
+            from that line down. Sizes below are shown at a 16px root.
+          </p>
+        </div>
+
+        <div class="sw-grid scale-row">
+          <span class="sw-display sw-col-8">Display</span>
+          <span class="sw-meta scale-spec sw-col-4">step 5 &middot; 48.83px &middot; 7 baselines</span>
+        </div>
+        <div class="sw-grid scale-row">
+          <span class="sw-h1 sw-col-8">Heading one</span>
+          <span class="sw-meta scale-spec sw-col-4">step 4 &middot; 39.06px &middot; 6 baselines</span>
+        </div>
+        <div class="sw-grid scale-row">
+          <span class="sw-h2 sw-col-8">Heading two</span>
+          <span class="sw-meta scale-spec sw-col-4">step 3 &middot; 31.25px &middot; 5 baselines</span>
+        </div>
+        <div class="sw-grid scale-row">
+          <span class="sw-h3 sw-col-8">Heading three</span>
+          <span class="sw-meta scale-spec sw-col-4">step 2 &middot; 25.00px &middot; 4 baselines</span>
+        </div>
+        <div class="sw-grid scale-row">
+          <span class="sw-lead sw-col-8">Lead paragraph</span>
+          <span class="sw-meta scale-spec sw-col-4">step 1 &middot; 20.00px &middot; 4 baselines</span>
+        </div>
+        <div class="sw-grid scale-row">
+          <span class="sw-body sw-col-8">Body copy, and the floor for prose</span>
+          <span class="sw-meta scale-spec sw-col-4">step 0 &middot; 16.00px &middot; 3 baselines</span>
+        </div>
+        <div class="sw-grid scale-row">
+          <span class="sw-meta sw-col-8">Meta, for record fields</span>
+          <span class="sw-meta scale-spec sw-col-4">step &minus;1 &middot; 12.80px &middot; 2 baselines</span>
+        </div>
+        <div class="sw-grid scale-row">
+          <span class="sw-meta-caps sw-col-8">Meta caps, for column heads</span>
+          <span class="sw-meta scale-spec sw-col-4">step &minus;1 &middot; tracked out</span>
+        </div>
+
+        <pre><code>&lt;h1 class="sw-h1"&gt;Heading one&lt;/h1&gt;
+&lt;p class="sw-body sw-measure sw-muted"&gt;Body copy.&lt;/p&gt;
+&lt;span class="sw-meta sw-tabular"&gt;PM-1904-0031&lt;/span&gt;</code></pre>
+      </section>
+
+      <!-- ================= BUTTON ================= -->
+      <section aria-labelledby="button-heading">
+        <div class="section-head">
+          <h2 class="sw-h2" id="button-heading">Button</h2>
+          <p class="note sw-body sw-measure">
+            Four variants and three sizes. Nothing presses, because there is no
+            elevation in this theme to press out of. The default action is ink
+            rather than red: spending the register's one colour on the most
+            repeated element on a site leaves nothing to mark the element that
+            matters. Hold the accent variant to one per page.
+          </p>
+        </div>
+
+        <div class="row">
+          <button class="sw-btn sw-btn-primary" type="button">Search the index</button>
+          <button class="sw-btn sw-btn-default" type="button">Read the method</button>
+          <button class="sw-btn sw-btn-quiet" type="button">Cancel</button>
+          <button class="sw-btn sw-btn-accent" type="button">Request</button>
+          <button class="sw-btn sw-btn-primary" type="button" disabled>Disabled</button>
+        </div>
+
+        <div class="row">
+          <button class="sw-btn sw-btn-sm sw-btn-default" type="button">Small</button>
+          <button class="sw-btn sw-btn-default" type="button">Base</button>
+          <button class="sw-btn sw-btn-lg sw-btn-primary" type="button">Large</button>
+        </div>
+
+        <pre><code>&lt;button class="sw-btn sw-btn-primary" type="button"&gt;Search the index&lt;/button&gt;
+&lt;button class="sw-btn sw-btn-default" type="button"&gt;Read the method&lt;/button&gt;
+&lt;button class="sw-btn sw-btn-quiet" type="button"&gt;Cancel&lt;/button&gt;
+&lt;button class="sw-btn sw-btn-accent" type="button"&gt;Request&lt;/button&gt;
+&lt;button class="sw-btn sw-btn-lg sw-btn-primary" type="button"&gt;Large&lt;/button&gt;</code></pre>
+      </section>
+
+      <!-- ================= CARD ================= -->
+      <section aria-labelledby="card-heading">
+        <div class="section-head">
+          <h2 class="sw-h2" id="card-heading">Card</h2>
+          <p class="note sw-body sw-measure">
+            The base card is a rule and the material under it. There is no box,
+            because a box would enclose the block and take it off the grid the
+            rest of the page is set on. The boxed and shaded variants are for
+            the cases that genuinely need enclosure. The featured variant is
+            the one place a card carries the accent; hold it to one per page.
+            The fourth card is a link: the rule turns red on hover, which is
+            the only thing that can happen in a theme with no third dimension.
+          </p>
+        </div>
+
+        <div class="sw-grid" style="margin-bottom: var(--sw-space-3)">
+          <div class="sw-card sw-col-3">
+            <div class="sw-card-header">
+              <h3 class="sw-card-title">Base</h3>
+            </div>
+            <p class="sw-card-body">
+              A two pixel ink rule and the material under it. This is the
+              surface most of a page is built from.
+            </p>
+          </div>
+
+          <div class="sw-card sw-card-featured sw-col-3">
+            <div class="sw-card-header">
+              <h3 class="sw-card-title">Featured</h3>
+            </div>
+            <p class="sw-card-body">
+              A four pixel rule in the accent. This card is spending the whole
+              page's colour budget.
+            </p>
+          </div>
+
+          <div class="sw-card sw-card-boxed sw-col-3">
+            <div class="sw-card-header">
+              <h3 class="sw-card-title">Boxed</h3>
+            </div>
+            <p class="sw-card-body">
+              Enclosure, for a block that has to be separable from what sits
+              beside it. Square, and the corners come from a token set to zero.
+            </p>
+          </div>
+
+          <a class="sw-card sw-card-link sw-card-shade sw-col-3" href="#card-heading">
+            <div class="sw-card-header">
+              <h3 class="sw-card-title">Link card</h3>
+            </div>
+            <p class="sw-card-body">
+              A whole card as one target, on the shaded fill. Hover turns the
+              rule red.
+            </p>
+          </a>
+        </div>
+
+        <pre><code>&lt;div class="sw-card sw-card-featured sw-col-4"&gt;
+  &lt;div class="sw-card-header"&gt;
+    &lt;h3 class="sw-card-title"&gt;Featured&lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;p class="sw-card-body"&gt;Body copy.&lt;/p&gt;
+  &lt;div class="sw-card-footer"&gt;
+    &lt;button class="sw-btn sw-btn-sm sw-btn-default" type="button"&gt;Open&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+
+      <!-- ================= INPUT ================= -->
+      <section aria-labelledby="input-heading">
+        <div class="section-head">
+          <h2 class="sw-h2" id="input-heading">Input</h2>
+          <p class="note sw-body sw-measure">
+            Four states: default, focus, invalid, disabled. Body type holds at
+            16px, which is the scale's base step and also the floor that stops
+            iOS Safari zooming the page on focus. The invalid state uses the
+            accent, because a register with one colour cannot afford a separate
+            alarm colour; it holds only while the accent stays rare.
+          </p>
+        </div>
+
+        <div class="stack">
+          <div class="sw-field">
+            <label class="sw-label" for="f-collection">Collection code</label>
+            <input class="sw-input" id="f-collection" type="text" placeholder="HYD-1904" />
+            <span class="sw-hint">Three letters, a dash, and the year of first deposit.</span>
+          </div>
+
+          <div class="sw-field">
+            <label class="sw-label" for="f-pressmark">Pressmark</label>
+            <input
+              class="sw-input"
+              id="f-pressmark"
+              type="text"
+              value="PM 1904 0031"
+              aria-invalid="true"
+              aria-describedby="f-pressmark-error"
+            />
+            <span class="sw-error" id="f-pressmark-error">
+              A pressmark is separated by dashes, not spaces.
+            </span>
+          </div>
+
+          <div class="sw-field">
+            <label class="sw-label" for="f-custodian">Custodian of record</label>
+            <input class="sw-input" id="f-custodian" type="text" value="Hydrological office" disabled />
+            <span class="sw-hint">Set at deposit and changed only by transfer.</span>
+          </div>
+        </div>
+
+        <pre><code>&lt;div class="sw-field"&gt;
+  &lt;label class="sw-label" for="f-pressmark"&gt;Pressmark&lt;/label&gt;
+  &lt;input class="sw-input" id="f-pressmark" type="text"
+         aria-invalid="true" aria-describedby="f-pressmark-error" /&gt;
+  &lt;span class="sw-error" id="f-pressmark-error"&gt;A pressmark is separated by dashes.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </section>
+
+      <!-- ================= BADGE ================= -->
+      <section aria-labelledby="badge-heading">
+        <div class="section-head">
+          <h2 class="sw-h2" id="badge-heading">Badge</h2>
+          <p class="note sw-body sw-measure">
+            Four variants and no hues. A near-monochrome palette has one colour
+            to spend, and spending it on four semantic fills would make it four
+            colours and make this a different register. What separates these is
+            rule weight and fill; the word inside carries the meaning a green
+            pill would have carried. Accent badges take ground text, since ink
+            on this red reaches 3.21:1 and fails.
+          </p>
+        </div>
+
+        <div class="row">
+          <span class="sw-badge sw-badge-outline">Open</span>
+          <span class="sw-badge sw-badge-solid">Restricted</span>
+          <span class="sw-badge sw-badge-quiet">Withdrawn</span>
+          <span class="sw-badge sw-badge-accent">Under review</span>
+        </div>
+
+        <pre><code>&lt;span class="sw-badge sw-badge-outline"&gt;Open&lt;/span&gt;
+&lt;span class="sw-badge sw-badge-solid"&gt;Restricted&lt;/span&gt;
+&lt;span class="sw-badge sw-badge-quiet"&gt;Withdrawn&lt;/span&gt;
+&lt;span class="sw-badge sw-badge-accent"&gt;Under review&lt;/span&gt;</code></pre>
+      </section>
+
+      <!-- ================= NAV ================= -->
+      <section aria-labelledby="nav-heading">
+        <div class="section-head">
+          <h2 class="sw-h2" id="nav-heading">Nav</h2>
+          <p class="note sw-body sw-measure">
+            A masthead with a wordmark, inline links above 768px, and a
+            disclosure panel below it. That breakpoint is the same one at which
+            <code>grid.css</code> opens the twelve columns, so the whole page
+            changes structure at one width. The current page is marked with an
+            accent rule; in the mobile panel the marker moves to the leading
+            edge, where it cannot be confused with the separator between two
+            rows. The panel is a <code>&lt;details&gt;</code> element, so the
+            pattern ships without a line of JavaScript. Narrow the window to
+            watch it swap.
+          </p>
+        </div>
+
+        <div style="margin-bottom: var(--sw-space-3)">
+          <nav class="sw-nav" aria-label="Component example">
+            <div class="sw-nav-inner">
+              <a class="sw-nav-brand" href="#nav-heading">
+                <span class="sw-nav-mark" aria-hidden="true">P</span>
+                Pressmark
+              </a>
+
+              <ul class="sw-nav-links">
+                <li><a class="sw-nav-link" href="#nav-heading" aria-current="page">Index</a></li>
+                <li><a class="sw-nav-link" href="#nav-heading">Collections</a></li>
+                <li><a class="sw-nav-link" href="#nav-heading">Method</a></li>
+              </ul>
+
+              <a class="sw-btn sw-btn-sm sw-btn-default sw-nav-cta" href="#nav-heading">
+                Sign in
+              </a>
+
+              <details class="sw-nav-disclosure">
+                <summary aria-label="Open menu">Menu</summary>
+                <ul class="sw-nav-panel">
+                  <li><a class="sw-nav-link" href="#nav-heading" aria-current="page">Index</a></li>
+                  <li><a class="sw-nav-link" href="#nav-heading">Collections</a></li>
+                  <li><a class="sw-nav-link" href="#nav-heading">Method</a></li>
+                  <li><a class="sw-nav-link" href="#nav-heading">Sign in</a></li>
+                </ul>
+              </details>
+            </div>
+          </nav>
+        </div>
+
+        <pre><code>&lt;nav class="sw-nav" aria-label="Main"&gt;
+  &lt;div class="sw-nav-inner"&gt;
+    &lt;a class="sw-nav-brand" href="/"&gt;
+      &lt;span class="sw-nav-mark" aria-hidden="true"&gt;P&lt;/span&gt;
+      Pressmark
+    &lt;/a&gt;
+    &lt;ul class="sw-nav-links"&gt;
+      &lt;li&gt;&lt;a class="sw-nav-link" href="/index" aria-current="page"&gt;Index&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="sw-nav-link" href="/collections"&gt;Collections&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;a class="sw-btn sw-btn-sm sw-btn-default sw-nav-cta" href="/signin"&gt;Sign in&lt;/a&gt;
+    &lt;details class="sw-nav-disclosure"&gt;
+      &lt;summary aria-label="Open menu"&gt;Menu&lt;/summary&gt;
+      &lt;ul class="sw-nav-panel"&gt;
+        &lt;li&gt;&lt;a class="sw-nav-link" href="/index"&gt;Index&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class="sw-nav-link" href="/collections"&gt;Collections&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+      </section>
+
+      <div class="gallery-foot">
+        <p class="sw-meta">
+          swiss-style-theme. MIT. Questions go to
+          <a class="sw-link" href="https://github.com/rampstackco/claude-skills/discussions">
+            the claude-skills discussions</a>.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
