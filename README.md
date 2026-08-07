@@ -78,7 +78,16 @@ All three are load-bearing. Unlike the neobrutalism sibling, this theme has no o
 @import "./styles/tokens/theme.css";
 ```
 
-Two tokens have no namespace to map onto in v4 and are documented at the top of that file: the rule weights, because v4 has no `--border-width-*` namespace, and the column count, because it is a unitless number. Both are reachable with `var()`.
+Every utility that file claims was built with Tailwind 4.2.2 and read back out of the generated CSS, rather than checked against the documentation. A theme entry in a namespace Tailwind does not process emits nothing and says nothing, so the list is only worth what the build says it is.
+
+Two tokens have no namespace to map onto in v4 and are documented at the top of that file: the rule weights, because v4 has no `--border-width-*` namespace, and the column count, because it is a unitless number. Rule weights go through the CSS-variable shorthand, and the `length:` hint is load-bearing:
+
+```html
+<div class="border-t-(length:--sw-rule-heavy)">   <!-- width, correct -->
+<div class="border-t-(--sw-rule-heavy)">          <!-- colour, silently wrong -->
+```
+
+Drop the hint and Tailwind resolves the utility to `border-top-color`, emitting a valid rule that sets the wrong property. Nothing errors; the rule simply never appears.
 
 **Tailwind v3.** Load the tokens in your stylesheet, then register the preset. The v3 preset carries the rule weights properly, since v3 has a real `borderWidth` key.
 

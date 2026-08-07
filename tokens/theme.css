@@ -20,17 +20,39 @@
 
    theme.css pulls in tokens.css itself, so one import is enough.
 
+   VERIFIED BY GENERATION
+
+   Every mapping below was built with Tailwind 4.2.2 and checked in the output
+   rather than against the documentation. All 54 utilities this file claims
+   are emitted, each carrying the var() reference rather than a copied value,
+   which is the thing `@theme inline` is here to guarantee. Do not take a
+   namespace on trust: a theme entry in a namespace Tailwind does not process
+   fails silently, generating no rule and no warning.
+
    TWO THINGS THIS FILE CANNOT MAP
 
-   Rule weights. Tailwind v4 has no --border-width-* namespace; border widths
-   are static utilities, so a theme entry for them would generate nothing at
-   all. The rule weights are consumed as arbitrary values instead:
+   Rule weights. Tailwind v4 has no --border-width-* namespace. Border widths
+   are static utilities, so a theme entry for them generates nothing at all,
+   with no error to tell you. Use the CSS-variable shorthand instead, and note
+   that the `length:` hint is not optional:
 
-     border-t-[length:var(--sw-rule-heavy)]
+     border-t-(length:--sw-rule-heavy)        width, correct
+     border-t-[length:var(--sw-rule-heavy)]   width, correct, older syntax
+
+     border-t-(--sw-rule-heavy)               COLOUR, silently wrong
+     border-t-[var(--sw-rule-heavy)]          COLOUR, silently wrong
+
+   Without the hint, Tailwind resolves border-t-* to border-top-color and
+   emits a perfectly valid rule that sets the wrong property. Both failing
+   forms above were generated and read back to confirm it. If your rules are
+   invisible, this is why: the width never changed and the colour was set to a
+   length, which computes to nothing.
 
    The v3 preset next to this file does not have the limitation, because v3
-   exposes a real borderWidth theme key. That asymmetry is a fact about the
-   two Tailwind versions rather than a decision made here.
+   exposes a real borderWidth theme key. That claim rests on the documented v3
+   theme keys rather than on a build; no Tailwind 3 was available to generate
+   against here, so treat it as unverified in the way the rest of this file is
+   not.
 
    The column count. --sw-columns is a unitless number used inside a
    grid-template calculation, and no namespace takes that shape. Read it with
