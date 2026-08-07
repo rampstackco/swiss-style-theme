@@ -38,21 +38,29 @@
 
 /* --------------------------------------------------------------------------
    THE PAGE
-   The container is the reason the columns come out whole. At 1200px a
-   twelve-column grid with 24px gutters gives 78px columns, and a rule drawn
-   at a column boundary lands on the same pixel as the text edge above it.
-   Below the container width the columns go fractional and the grid stops
-   being something the reader can feel, which is the trade every fluid grid
-   makes and is worth naming rather than hiding.
+   The container is the reason the columns come out whole. At 1200px of
+   content a twelve-column grid with 24px gutters gives 78px columns, and a
+   rule drawn at a column boundary lands on the same pixel as the text edge
+   above it. Below the container width the columns go fractional and the grid
+   stops being something the reader can feel, which is the trade every fluid
+   grid makes and is worth naming rather than hiding.
+
+   --sw-container is the CONTENT width, so the max-width here has to add the
+   page padding back on. Setting max-width to the container alone would take
+   the padding out of the twelve columns instead of out of the margins, and
+   the tracks would come out at 74px rather than 78px. The arithmetic in
+   tokens.css would still be arithmetic, and it would no longer describe
+   anything on the screen.
    -------------------------------------------------------------------------- */
 .sw-page {
-  max-width: var(--sw-container);
+  max-width: calc(var(--sw-container) + var(--sw-space-2) * 2);
   margin-inline: auto;
   padding-inline: var(--sw-space-2);
 }
 
 @media (min-width: 768px) {
   .sw-page {
+    max-width: calc(var(--sw-container) + var(--sw-space-3) * 2);
     padding-inline: var(--sw-space-3);
   }
 }
@@ -188,20 +196,31 @@
    The register's only structural device, in its three weights. A rule above a
    block rather than below it, because in a column of stacked material the
    rule belongs to the thing it introduces.
+
+   A RULE PAYS FOR ITS OWN WEIGHT
+
+   Each of these takes its border width back out of the padding beneath it, so
+   the distance from the top of the rule to the first line of type is a whole
+   number of baselines rather than a whole number plus a border.
+
+   This is easy to get wrong and invisible until you look for it. A 2px rule
+   over 16px of padding puts everything below it 18px down, which is two
+   pixels off the grid, and every block after it inherits the error. Turning
+   on .sw-reveal-baseline is the fastest way to find one.
    -------------------------------------------------------------------------- */
 .sw-rule-above {
   border-top: var(--sw-rule-hair) solid var(--sw-rule);
-  padding-top: var(--sw-space-2);
+  padding-top: calc(var(--sw-space-2) - var(--sw-rule-hair));
 }
 
 .sw-rule-above-mid {
   border-top: var(--sw-rule-mid) solid var(--sw-ink);
-  padding-top: var(--sw-space-2);
+  padding-top: calc(var(--sw-space-2) - var(--sw-rule-mid));
 }
 
 .sw-rule-above-heavy {
   border-top: var(--sw-rule-heavy) solid var(--sw-ink);
-  padding-top: var(--sw-space-3);
+  padding-top: calc(var(--sw-space-3) - var(--sw-rule-heavy));
 }
 
 /* --------------------------------------------------------------------------

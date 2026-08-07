@@ -46,11 +46,17 @@
      being allowed to fade toward decoration. A rule you have to look for is a
      rule that has stopped doing its job.
 
+     The value is set from the harder of the two grounds it has to survive.
+     Against paper white it would clear 3:1 several shades lighter; against
+     --sw-ground-shade it would not, and a rule that meets the floor on half
+     the page has not met it. Both figures are given below because a rule
+     quoted only against white is the usual way this gets overstated.
+
      Weight is the rule's only variable. With the palette near-monochrome
      there is no second colour to spend on hierarchy, so hierarchy among rules
      is carried by 1px, 2px and 4px and nothing else.
      ---------------------------------------------------------------------- */
-  --sw-rule: #959591;          /* 3.01:1 on ground, at the non-text floor */
+  --sw-rule: #8c8c88;          /* 3.37:1 on ground, 3.01:1 on shade */
   --sw-rule-hair: 1px;         /* between rows and grid cells */
   --sw-rule-mid: 2px;          /* under a section head */
   --sw-rule-heavy: 4px;        /* above a section, and under the masthead */
