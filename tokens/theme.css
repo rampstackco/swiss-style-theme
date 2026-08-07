@@ -1,0 +1,117 @@
+/* ==========================================================================
+   swiss-style-theme / Tailwind v4 adapter
+   --------------------------------------------------------------------------
+   Maps the tokens onto Tailwind's theme namespaces so you get utilities like
+   text-sw-h1, leading-sw-h1, tracking-sw-display, max-w-sw-measure.
+
+   There is not one literal value in this file. Every entry points at a custom
+   property declared in tokens.css, which stays the single source of truth. If
+   you want to change a value, change it there.
+
+   `@theme inline` is required rather than plain `@theme`: it makes the
+   generated utility carry the underlying var() reference instead of pointing
+   back at the theme variable, which is what keeps the token resolvable when
+   it was declared outside the utility's scope.
+
+   Usage in your stylesheet:
+
+     @import "tailwindcss";
+     @import "./path/to/tokens/theme.css";
+
+   theme.css pulls in tokens.css itself, so one import is enough.
+
+   TWO THINGS THIS FILE CANNOT MAP
+
+   Rule weights. Tailwind v4 has no --border-width-* namespace; border widths
+   are static utilities, so a theme entry for them would generate nothing at
+   all. The rule weights are consumed as arbitrary values instead:
+
+     border-t-[length:var(--sw-rule-heavy)]
+
+   The v3 preset next to this file does not have the limitation, because v3
+   exposes a real borderWidth theme key. That asymmetry is a fact about the
+   two Tailwind versions rather than a decision made here.
+
+   The column count. --sw-columns is a unitless number used inside a
+   grid-template calculation, and no namespace takes that shape. Read it with
+   var(--sw-columns) where you need it, or use grid.css, which already has.
+   ========================================================================== */
+
+@import "./tokens.css";
+
+@theme inline {
+  /* Colour. Seven entries, which is the whole palette. A near-monochrome
+     register has no room for a semantic ramp, so status is carried by rule
+     weight and grid position rather than by hue. */
+  --color-sw-ground: var(--sw-ground);
+  --color-sw-ground-shade: var(--sw-ground-shade);
+  --color-sw-ink: var(--sw-ink);
+  --color-sw-ink-muted: var(--sw-ink-muted);
+  --color-sw-rule: var(--sw-rule);
+  --color-sw-accent: var(--sw-accent);
+  --color-sw-accent-ink: var(--sw-accent-ink);
+
+  /* Type family. One entry, because there is one family. */
+  --font-sw: var(--sw-font);
+
+  --font-weight-sw-regular: var(--sw-weight-regular);
+  --font-weight-sw-bold: var(--sw-weight-bold);
+
+  /* The modular scale, by role. The raw steps are exposed alongside so you
+     can reach for a position on the scale when no role fits, which is the
+     honest way to add a size without breaking the ratio. */
+  --text-sw-display: var(--sw-text-display);
+  --text-sw-h1: var(--sw-text-h1);
+  --text-sw-h2: var(--sw-text-h2);
+  --text-sw-h3: var(--sw-text-h3);
+  --text-sw-lead: var(--sw-text-lead);
+  --text-sw-body: var(--sw-text-body);
+  --text-sw-meta: var(--sw-text-meta);
+
+  --text-sw-step--1: var(--sw-step--1);
+  --text-sw-step-0: var(--sw-step-0);
+  --text-sw-step-1: var(--sw-step-1);
+  --text-sw-step-2: var(--sw-step-2);
+  --text-sw-step-3: var(--sw-step-3);
+  --text-sw-step-4: var(--sw-step-4);
+  --text-sw-step-5: var(--sw-step-5);
+
+  /* Leading. These are lengths, not ratios, and each is a whole number of
+     baselines. Pair each one with the size it was measured for; a
+     text-sw-h1 carrying leading-sw-body will sit off the grid. */
+  --leading-sw-meta: var(--sw-leading-meta);
+  --leading-sw-body: var(--sw-leading-body);
+  --leading-sw-lead: var(--sw-leading-lead);
+  --leading-sw-h3: var(--sw-leading-h3);
+  --leading-sw-h2: var(--sw-leading-h2);
+  --leading-sw-h1: var(--sw-leading-h1);
+  --leading-sw-display: var(--sw-leading-display);
+
+  --tracking-sw-display: var(--sw-tracking-display);
+  --tracking-sw-normal: var(--sw-tracking-normal);
+  --tracking-sw-label: var(--sw-tracking-label);
+
+  /* Space, named by baseline count so p-sw-3 reads as three baselines. The
+     baseline itself is exposed too, for the rare case that wants one. */
+  --spacing-sw-baseline: var(--sw-baseline);
+  --spacing-sw-1: var(--sw-space-1);
+  --spacing-sw-2: var(--sw-space-2);
+  --spacing-sw-3: var(--sw-space-3);
+  --spacing-sw-4: var(--sw-space-4);
+  --spacing-sw-6: var(--sw-space-6);
+  --spacing-sw-8: var(--sw-space-8);
+  --spacing-sw-12: var(--sw-space-12);
+  --spacing-sw-16: var(--sw-space-16);
+  --spacing-sw-gutter: var(--sw-gutter);
+
+  /* The container namespace generates max-w-* utilities, which is what both
+     of these are for. */
+  --container-sw: var(--sw-container);
+  --container-sw-measure: var(--sw-measure);
+
+  /* Zero, and it is the position rather than an omission. rounded-sw exists
+     so that moving off the register is one token edit. */
+  --radius-sw: var(--sw-radius);
+
+  --ease-sw: var(--sw-ease);
+}
