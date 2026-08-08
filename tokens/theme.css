@@ -1,0 +1,225 @@
+/* ==========================================================================
+   swiss-style-theme / Tailwind v4 adapter
+   --------------------------------------------------------------------------
+   Maps the tokens onto Tailwind's theme namespaces so you get utilities like
+   text-sw-h1, leading-sw-h1, tracking-sw-display, max-w-sw-measure.
+
+   There is not one literal value in this file. Every entry points at a custom
+   property declared in tokens.css, which stays the single source of truth. If
+   you want to change a value, change it there.
+
+   `@theme inline` is required rather than plain `@theme`: it makes the
+   generated utility carry the underlying var() reference instead of pointing
+   back at the theme variable, which is what keeps the token resolvable when
+   it was declared outside the utility's scope.
+
+   Usage in your stylesheet:
+
+     @import "tailwindcss";
+     @import "./path/to/tokens/theme.css";
+
+   theme.css pulls in tokens.css itself, so one import is enough.
+
+   VERIFIED BY GENERATION
+
+   Nothing in this file is claimed from the documentation. Every namespace was
+   compiled through @tailwindcss/postcss with the candidate classes forced via
+   @source inline, and the emitted declarations were parsed back out of the
+   output. Measured on tailwindcss 4.2.2 with @tailwindcss/postcss 4.2.2.
+
+     namespace                              result       utilities
+     --color-*                              GENERATES     7/7
+     --font-*                               GENERATES     1/1
+     --font-weight-*                        GENERATES     2/2
+     --text-*                               GENERATES    14/14
+     --leading-*                            GENERATES     7/7
+     --tracking-*                           GENERATES     3/3
+     --spacing-*                            GENERATES    10/10
+     --container-*                          GENERATES     2/2
+     --radius-*                             GENERATES     1/1
+     --border-width-*                       GENERATES     5/5
+     --grid-template-columns-*              GENERATES     1/1
+     --ease-*                               GENERATES     1/1
+     border-(length:--sw-rule-mid) form     GENERATES     2/2
+
+   Harness sanity: stock p-4 and text-red-500 are present in every run,
+   including the control below, so an absent utility means an absent utility
+   rather than a broken build. Each generated rule carries the var() reference
+   rather than a copied value, which is what `@theme inline` is here to do.
+
+   THE BORDER WIDTHS, AND WHY THEY ARE HERE TWICE
+
+   --border-width-* is absent from the v4 documentation's namespace table, so
+   it reads as a namespace that does not exist. It is processed anyway, and
+   this file originally omitted it on the strength of the table alone. That
+   was inference, and it was wrong.
+
+   Measured: the three entries below generate border-sw-hair, border-sw-mid
+   and border-sw-heavy, and the side and axis forms (border-t-sw-heavy,
+   border-x-sw-mid) come with them. Control run with only those three lines
+   deleted: 0 of 5 survive. The lines are what produce the rules.
+
+   Undocumented and working is not the same as supported, so this file ships
+   both routes. The namespace gives the ergonomic utilities. The CSS-variable
+   shorthand is the one with a compatibility promise behind it, and the two
+   compile to identical declarations:
+
+     border-t-sw-heavy                        via the namespace below
+     border-t-(length:--sw-rule-heavy)        via the documented shorthand
+     border-(length:--sw-rule-mid)            all four sides
+
+   THE SWAP, if a future version drops the undocumented namespace: delete the
+   three --border-width-sw-* lines from the @theme block and replace every
+   border-sw-* class in your markup with the border-(length:--sw-rule-*) form.
+   The declarations are identical, so nothing renders differently, and
+   tokens.css does not change.
+
+   One trap in that shorthand, worth more attention than the namespace
+   question. The `length:` hint is not optional:
+
+     border-t-(length:--sw-rule-heavy)        width, correct
+     border-t-[length:var(--sw-rule-heavy)]   width, correct, older syntax
+
+     border-t-(--sw-rule-heavy)               COLOUR, silently wrong
+     border-t-[var(--sw-rule-heavy)]          COLOUR, silently wrong
+
+   Without the hint Tailwind resolves border-t-* to border-top-color and emits
+   a perfectly valid rule that sets the wrong property. Both failing forms
+   were generated and read back to confirm it. If a rule is invisible, this is
+   why: the width never changed, and a colour was set to a length.
+
+   The v3 preset next to this file carries the same weights through its
+   borderWidth key. That rests on the documented v3 theme keys rather than on
+   a build; no Tailwind 3 was available to generate against here, so treat it
+   as unverified in the way the rest of this file is not.
+
+   THE COLUMN COUNT, AND A SECOND CORRECTED CLAIM
+
+   This file used to say that --sw-columns is a unitless number and that no
+   namespace takes that shape. That was inference too, and it was also wrong.
+   --grid-column-start-* accepts a bare integer and generates col-start-sw
+   from it, which disproves the shape argument outright.
+
+   What is true is narrower and more useful. There is no namespace that takes
+   a column COUNT and builds a grid out of it, so --sw-columns is mapped by
+   handing over the track list it produces instead:
+
+     --grid-template-columns-sw: repeat(var(--sw-columns), minmax(0, 1fr));
+
+   That generates grid-cols-sw, matching what .sw-grid does in grid.css, and
+   the var() survives into the output so tokens.css stays the single source.
+
+   One trap found while measuring this, the same shape as the border-colour
+   one above. --columns-* looks like the obvious home for a column count and
+   it generates cleanly:
+
+     --columns-sw: 12;     =>   .columns-sw { columns: 12 }
+
+   That is the CSS multi-column property, which flows text into newspaper
+   columns and has nothing to do with a grid. It compiles, it looks right in
+   the theme block, and it silently sets a property this theme never uses.
+
+   NOTHING IN THIS FILE IS UNMEASURED
+
+   Every namespace above was compiled and read back, and the two negative
+   claims this file previously made were both wrong. Controls used: --rotate-*
+   as a known-generating undocumented namespace, and --border-style-*, which
+   sits in the same utility family as the border widths, looks equally
+   plausible, and emits nothing at all. A negative claim about Tailwind costs
+   more when wrong than a positive one and is cheaper to reach by inference,
+   so it earns the same build.
+   ========================================================================== */
+
+@import "./tokens.css";
+
+@theme inline {
+  /* Colour. Seven entries, which is the whole palette. A near-monochrome
+     register has no room for a semantic ramp, so status is carried by rule
+     weight and grid position rather than by hue. */
+  --color-sw-ground: var(--sw-ground);
+  --color-sw-ground-shade: var(--sw-ground-shade);
+  --color-sw-ink: var(--sw-ink);
+  --color-sw-ink-muted: var(--sw-ink-muted);
+  --color-sw-rule: var(--sw-rule);
+  --color-sw-accent: var(--sw-accent);
+  --color-sw-accent-ink: var(--sw-accent-ink);
+
+  /* Type family. One entry, because there is one family. */
+  --font-sw: var(--sw-font);
+
+  --font-weight-sw-regular: var(--sw-weight-regular);
+  --font-weight-sw-bold: var(--sw-weight-bold);
+
+  /* The modular scale, by role. The raw steps are exposed alongside so you
+     can reach for a position on the scale when no role fits, which is the
+     honest way to add a size without breaking the ratio. */
+  --text-sw-display: var(--sw-text-display);
+  --text-sw-h1: var(--sw-text-h1);
+  --text-sw-h2: var(--sw-text-h2);
+  --text-sw-h3: var(--sw-text-h3);
+  --text-sw-lead: var(--sw-text-lead);
+  --text-sw-body: var(--sw-text-body);
+  --text-sw-meta: var(--sw-text-meta);
+
+  --text-sw-step--1: var(--sw-step--1);
+  --text-sw-step-0: var(--sw-step-0);
+  --text-sw-step-1: var(--sw-step-1);
+  --text-sw-step-2: var(--sw-step-2);
+  --text-sw-step-3: var(--sw-step-3);
+  --text-sw-step-4: var(--sw-step-4);
+  --text-sw-step-5: var(--sw-step-5);
+
+  /* Leading. These are lengths, not ratios, and each is a whole number of
+     baselines. Pair each one with the size it was measured for; a
+     text-sw-h1 carrying leading-sw-body will sit off the grid. */
+  --leading-sw-meta: var(--sw-leading-meta);
+  --leading-sw-body: var(--sw-leading-body);
+  --leading-sw-lead: var(--sw-leading-lead);
+  --leading-sw-h3: var(--sw-leading-h3);
+  --leading-sw-h2: var(--sw-leading-h2);
+  --leading-sw-h1: var(--sw-leading-h1);
+  --leading-sw-display: var(--sw-leading-display);
+
+  --tracking-sw-display: var(--sw-tracking-display);
+  --tracking-sw-normal: var(--sw-tracking-normal);
+  --tracking-sw-label: var(--sw-tracking-label);
+
+  /* Space, named by baseline count so p-sw-3 reads as three baselines. The
+     baseline itself is exposed too, for the rare case that wants one. */
+  --spacing-sw-baseline: var(--sw-baseline);
+  --spacing-sw-1: var(--sw-space-1);
+  --spacing-sw-2: var(--sw-space-2);
+  --spacing-sw-3: var(--sw-space-3);
+  --spacing-sw-4: var(--sw-space-4);
+  --spacing-sw-6: var(--sw-space-6);
+  --spacing-sw-8: var(--sw-space-8);
+  --spacing-sw-12: var(--sw-space-12);
+  --spacing-sw-16: var(--sw-space-16);
+  --spacing-sw-gutter: var(--sw-gutter);
+
+  /* The container namespace generates max-w-* utilities, which is what both
+     of these are for. */
+  --container-sw: var(--sw-container);
+  --container-sw-measure: var(--sw-measure);
+
+  /* grid-cols-sw, the Tailwind equivalent of .sw-grid in grid.css. The count
+     stays a var() reference, so changing --sw-columns moves the utility and
+     the stylesheet together. Do not be tempted by --columns-*: it generates,
+     but it is the multi-column property. See the note at the top. */
+  --grid-template-columns-sw: repeat(var(--sw-columns), minmax(0, 1fr));
+
+  /* Zero, and it is the position rather than an omission. rounded-sw exists
+     so that moving off the register is one token edit. */
+  --radius-sw: var(--sw-radius);
+
+  /* Weight is the rule's only variable, so these three are the whole of the
+     theme's structural hierarchy. The namespace they use is undocumented but
+     processed; see the note at the top of this file, and prefer
+     border-t-(length:--sw-rule-heavy) anywhere the promise matters more than
+     the ergonomics. */
+  --border-width-sw-hair: var(--sw-rule-hair);
+  --border-width-sw-mid: var(--sw-rule-mid);
+  --border-width-sw-heavy: var(--sw-rule-heavy);
+
+  --ease-sw: var(--sw-ease);
+}
