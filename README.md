@@ -177,7 +177,7 @@ Brutalist web design strips the page to make the reader uncomfortable. Default b
 
 The tell is what happens when a page in either register succeeds. This one becomes easy to read and stays out of the way. The other one stays difficult, because being difficult was the point.
 
-If you came here looking for the hostile one, that is a different repo. <!-- TODO(siblings): link the true-brutalist sibling repo here once it ships. Still open at the wave-1 cross-link pass: brutalist-web-theme is unbuilt, so there is no public end to link to. This resolves at that repo's own public flip, not before. -->
+If you came here looking for the hostile one, it is [brutalist-web-theme](https://github.com/rampstackco/brutalist-web-theme), which is that argument made properly rather than a harsher version of this one.
 
 ## License and questions
 
