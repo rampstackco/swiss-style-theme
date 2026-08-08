@@ -78,7 +78,7 @@ All three are load-bearing. Unlike the neobrutalism sibling, this theme has no o
 @import "./styles/tokens/theme.css";
 ```
 
-All eleven namespaces in that file were compiled with Tailwind 4.2.2 and read back out of the generated CSS rather than checked against the documentation. All 53 utilities emit. The per-namespace results are in the file's header, along with the control run and the harness sanity check.
+All twelve namespaces in that file were compiled with Tailwind 4.2.2 and read back out of the generated CSS rather than checked against the documentation. All 56 utilities emit. The per-namespace results are in the file's header, along with the control runs and the harness sanity check.
 
 The rule weights are worth a note, because the documentation is misleading about them and this repo got it wrong first time round. `--border-width-*` is absent from the v4 namespace table, which makes it look like a namespace that does not exist, and the adapter originally omitted it on that basis. It is processed anyway: the three entries generate `border-sw-hair`, `border-sw-mid`, `border-sw-heavy` and their side and axis forms, and a control build with those three lines removed loses all five. Undocumented and working is not the same as supported, so the adapter ships both routes and they compile to identical declarations:
 
@@ -89,7 +89,7 @@ The rule weights are worth a note, because the documentation is misleading about
 
 The `length:` hint in the second form is load-bearing. Drop it and Tailwind resolves the utility to `border-top-color`, emitting a valid rule that sets the wrong property with nothing to tell you.
 
-One token has no namespace to map onto in either version: `--sw-columns`, because it is a unitless number used inside a grid calculation. Read it with `var()`.
+The twelve-column grid is mapped too, so `grid-cols-sw` produces the same track list `.sw-grid` does. It goes through `--grid-template-columns-*` rather than through the column count: `--columns-*` looks like the obvious home for a number like `--sw-columns` and it compiles happily, but it is the CSS multi-column property and sets something this theme never uses. That is the same trap as the border colour, and the header names both.
 
 **Tailwind v3.** Load the tokens in your stylesheet, then register the preset. The v3 preset carries the rule weights properly, since v3 has a real `borderWidth` key.
 

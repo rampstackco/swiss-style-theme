@@ -38,6 +38,7 @@
      --container-*                          GENERATES     2/2
      --radius-*                             GENERATES     1/1
      --border-width-*                       GENERATES     5/5
+     --grid-template-columns-*              GENERATES     1/1
      --ease-*                               GENERATES     1/1
      border-(length:--sw-rule-mid) form     GENERATES     2/2
 
@@ -92,11 +93,41 @@
    a build; no Tailwind 3 was available to generate against here, so treat it
    as unverified in the way the rest of this file is not.
 
-   THE ONE THING THIS FILE CANNOT MAP
+   THE COLUMN COUNT, AND A SECOND CORRECTED CLAIM
 
-   The column count. --sw-columns is a unitless number used inside a
-   grid-template calculation, and no namespace takes that shape. Read it with
-   var(--sw-columns) where you need it, or use grid.css, which already has.
+   This file used to say that --sw-columns is a unitless number and that no
+   namespace takes that shape. That was inference too, and it was also wrong.
+   --grid-column-start-* accepts a bare integer and generates col-start-sw
+   from it, which disproves the shape argument outright.
+
+   What is true is narrower and more useful. There is no namespace that takes
+   a column COUNT and builds a grid out of it, so --sw-columns is mapped by
+   handing over the track list it produces instead:
+
+     --grid-template-columns-sw: repeat(var(--sw-columns), minmax(0, 1fr));
+
+   That generates grid-cols-sw, matching what .sw-grid does in grid.css, and
+   the var() survives into the output so tokens.css stays the single source.
+
+   One trap found while measuring this, the same shape as the border-colour
+   one above. --columns-* looks like the obvious home for a column count and
+   it generates cleanly:
+
+     --columns-sw: 12;     =>   .columns-sw { columns: 12 }
+
+   That is the CSS multi-column property, which flows text into newspaper
+   columns and has nothing to do with a grid. It compiles, it looks right in
+   the theme block, and it silently sets a property this theme never uses.
+
+   NOTHING IN THIS FILE IS UNMEASURED
+
+   Every namespace above was compiled and read back, and the two negative
+   claims this file previously made were both wrong. Controls used: --rotate-*
+   as a known-generating undocumented namespace, and --border-style-*, which
+   sits in the same utility family as the border widths, looks equally
+   plausible, and emits nothing at all. A negative claim about Tailwind costs
+   more when wrong than a positive one and is cheaper to reach by inference,
+   so it earns the same build.
    ========================================================================== */
 
 @import "./tokens.css";
@@ -170,6 +201,12 @@
      of these are for. */
   --container-sw: var(--sw-container);
   --container-sw-measure: var(--sw-measure);
+
+  /* grid-cols-sw, the Tailwind equivalent of .sw-grid in grid.css. The count
+     stays a var() reference, so changing --sw-columns moves the utility and
+     the stylesheet together. Do not be tempted by --columns-*: it generates,
+     but it is the multi-column property. See the note at the top. */
+  --grid-template-columns-sw: repeat(var(--sw-columns), minmax(0, 1fr));
 
   /* Zero, and it is the position rather than an omission. rounded-sw exists
      so that moving off the register is one token edit. */
