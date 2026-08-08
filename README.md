@@ -18,11 +18,7 @@ This is the oldest register in the collection and the only one that has never be
 
 ## The demo
 
-The screenshot above is [`demo/index.html`](demo/index.html), a fictional research archive called Pressmark. Clone the repo and open the file. There is no build step, no framework, no `node_modules`, and no server to start.
-
-<!-- TODO(public flip): once this repo is public and GitHub Pages is turned on for
-     the default branch, replace the relative link above with
-     https://rampstackco.github.io/swiss-style-theme/demo/ -->
+The screenshot above is [`demo/index.html`](demo/index.html), a fictional research archive called Pressmark. **[Open it live](https://rampstackco.github.io/swiss-style-theme/demo/)**, or clone the repo and open the file. There is no build step, no framework, no `node_modules`, and no server to start.
 
 The demo declares no colour of its own. It links `tokens/tokens.css`, `components/grid.css` and `components/components.css` and reads every value from them, so it stays honest about what the theme actually produces.
 
@@ -167,7 +163,9 @@ What is separable is the last section of the file: two classes, `.sw-reveal-colu
 
 **Consuming this from a Claude skill.** The [`design-standards`](https://github.com/rampstackco/claude-skills/tree/main/skills/design-standards) skill asks for a project's design tokens as a required input and offers to define a working set when none exist. Point it at `tokens/tokens.css` instead. The file already covers every category the skill asks for, in the order it asks: colour with measured contrast ratios, spacing scale, type scale, radius. Every text pairing in it clears WCAG AA, and the ratios are in the comments so the skill's contrast pass has nothing left to compute.
 
-Registers get mixed rather than adopted whole, and this one mixes unusually well because it contributes structure rather than surface. A product can run this grid and this type scale underneath a surface treatment from one of the sibling repos and stay coherent, which is intended use. <!-- TODO(siblings): link the glassmorphism and bento-grid sibling repos here once they ship. -->
+Registers get mixed rather than adopted whole, and this one mixes unusually well because it contributes structure rather than surface. A product can run this grid and this type scale underneath a surface treatment from [glassmorphism-theme](https://github.com/rampstackco/glassmorphism-theme) and stay coherent, which is intended use.
+
+[bento-grid-theme](https://github.com/rampstackco/bento-grid-theme) is the sibling that tests the claim from the other direction. It is a layout archetype, and its re-skin demo holds one arrangement still while swapping the surface tokens underneath it, including a quiet register read from this theme's own token file. If the layout and the surface are genuinely separable, that page is where it shows.
 
 ## Adjacency: why this is not brutalism
 
@@ -179,7 +177,7 @@ Brutalist web design strips the page to make the reader uncomfortable. Default b
 
 The tell is what happens when a page in either register succeeds. This one becomes easy to read and stays out of the way. The other one stays difficult, because being difficult was the point.
 
-If you came here looking for the hostile one, that is a different repo. <!-- TODO(siblings): link the true-brutalist sibling repo here once it ships. -->
+If you came here looking for the hostile one, that is a different repo. <!-- TODO(siblings): link the true-brutalist sibling repo here once it ships. Still open at the wave-1 cross-link pass: brutalist-web-theme is unbuilt, so there is no public end to link to. This resolves at that repo's own public flip, not before. -->
 
 ## License and questions
 
